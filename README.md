@@ -25,14 +25,20 @@ Synchronous **1-bit × 4-location** memory and Quartus settings that pack all fo
 Paste into your project `.qsf` (change `LAB_X1_Y1` if that LAB is invalid on your device):
 
 ```tcl
-set_instance_assignment -name RAM_STYLE LOGIC -to mem
-set_instance_assignment -name PRESERVE_REGISTER ON -to mem*
+set_instance_assignment -name RAMSTYLE LOGIC -to "mem*"
+set_instance_assignment -name AUTO_RAM_RECOGNITION OFF -to "mem*"
+set_instance_assignment -name PRESERVE ON -to "mem[0]"
+set_instance_assignment -name PRESERVE ON -to "mem[1]"
+set_instance_assignment -name PRESERVE ON -to "mem[2]"
+set_instance_assignment -name PRESERVE ON -to "mem[3]"
 
 set_location_assignment LAB_X1_Y1 -to "mem[0]"
 set_location_assignment LAB_X1_Y1 -to "mem[1]"
 set_location_assignment LAB_X1_Y1 -to "mem[2]"
 set_location_assignment LAB_X1_Y1 -to "mem[3]"
 ```
+
+Note: Quartus rejects `RAM_STYLE` / `PRESERVE_REGISTER` — use `RAMSTYLE` and `PRESERVE`.
 
 Optional LogicLock (1×1 LAB region):
 

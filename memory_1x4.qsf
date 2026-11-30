@@ -10,9 +10,15 @@ set_global_assignment -name VERILOG_FILE memory_1x4.v
 
 # ---------------------------------------------------------------------------
 # 1) Force memory into LAB logic (not embedded block RAM)
+#    Correct Quartus names: RAMSTYLE (not RAM_STYLE), PRESERVE (not PRESERVE_REGISTER)
+#    Verilog (* ramstyle = "logic" *) already does this; these reinforce it.
 # ---------------------------------------------------------------------------
-set_instance_assignment -name RAM_STYLE LOGIC -to mem
-set_instance_assignment -name PRESERVE_REGISTER ON -to mem*
+set_instance_assignment -name RAMSTYLE LOGIC -to "mem*"
+set_instance_assignment -name AUTO_RAM_RECOGNITION OFF -to "mem*"
+set_instance_assignment -name PRESERVE ON -to "mem[0]"
+set_instance_assignment -name PRESERVE ON -to "mem[1]"
+set_instance_assignment -name PRESERVE ON -to "mem[2]"
+set_instance_assignment -name PRESERVE ON -to "mem[3]"
 
 # ---------------------------------------------------------------------------
 # 2) Place all 4 memory bits in the SAME LAB (copy-paste ready)
