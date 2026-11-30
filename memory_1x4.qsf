@@ -1,43 +1,27 @@
 # =============================================================================
-# QSF settings: pack entire 1x4 memory into ONE LAB
-# Copy-paste into your Quartus .qsf (or Assignments → Assignment Editor)
-# Change LAB_X1_Y1 / origin to a valid LAB for your device if needed.
+# QSF: place 1x4 memory in a SPECIFIC MLAB
+# Copy-paste into your Quartus .qsf
+# Change MLAB_X1_Y1 to the MLAB you want (Chip Planner → find free MLAB)
 # =============================================================================
 
-# Top-level entity
 set_global_assignment -name TOP_LEVEL_ENTITY memory_1x4
 set_global_assignment -name VERILOG_FILE memory_1x4.v
 
 # ---------------------------------------------------------------------------
-# 1) Force memory into LAB logic (not embedded block RAM)
-#    Correct Quartus names: RAMSTYLE (not RAM_STYLE), PRESERVE (not PRESERVE_REGISTER)
-#    Verilog (* ramstyle = "logic" *) already does this; these reinforce it.
+# 1) Force inferred RAM into MLAB (not LOGIC FFs, not M9K/M10K)
 # ---------------------------------------------------------------------------
-set_instance_assignment -name RAMSTYLE LOGIC -to "mem*"
-set_instance_assignment -name AUTO_RAM_RECOGNITION OFF -to "mem*"
-set_instance_assignment -name PRESERVE ON -to "mem[0]"
-set_instance_assignment -name PRESERVE ON -to "mem[1]"
-set_instance_assignment -name PRESERVE ON -to "mem[2]"
-set_instance_assignment -name PRESERVE ON -to "mem[3]"
+set_instance_assignment -name RAMSTYLE MLAB -to "mem*"
 
 # ---------------------------------------------------------------------------
-# 2) Place all 4 memory bits in the SAME LAB (copy-paste ready)
-#    Pick any free LAB on your chip, e.g. LAB_X1_Y1
+# 2) Pin the whole memory to ONE specific MLAB location
+#    Example: MLAB_X1_Y1  →  change X/Y for your device
 # ---------------------------------------------------------------------------
-set_location_assignment LAB_X1_Y1 -to "mem[0]"
-set_location_assignment LAB_X1_Y1 -to "mem[1]"
-set_location_assignment LAB_X1_Y1 -to "mem[2]"
-set_location_assignment LAB_X1_Y1 -to "mem[3]"
+set_location_assignment MLAB_X1_Y1 -to "mem*"
 
 # ---------------------------------------------------------------------------
-# 3) Optional LogicLock: lock the region to a single 1x1 LAB
-#    Uncomment if you prefer LogicLock over set_location_assignment
+# Alternate (if Quartus names bits as MLAB cells after fit):
+# set_location_assignment MLABCELL_X1_Y1_N0 -to "mem[0]"
+# set_location_assignment MLABCELL_X1_Y1_N1 -to "mem[1]"
+# set_location_assignment MLABCELL_X1_Y1_N2 -to "mem[2]"
+# set_location_assignment MLABCELL_X1_Y1_N3 -to "mem[3]"
 # ---------------------------------------------------------------------------
-# set_global_assignment -name LL_ENABLED ON -section_id "mem_one_lab"
-# set_global_assignment -name LL_ORIGIN "X1 Y1" -section_id "mem_one_lab"
-# set_global_assignment -name LL_WIDTH 1 -section_id "mem_one_lab"
-# set_global_assignment -name LL_HEIGHT 1 -section_id "mem_one_lab"
-# set_global_assignment -name LL_AUTO_SIZE OFF -section_id "mem_one_lab"
-# set_global_assignment -name LL_STATE LOCKED -section_id "mem_one_lab"
-# set_global_assignment -name LL_RESERVED ON -section_id "mem_one_lab"
-# set_instance_assignment -name LL_MEMBER_OF "mem_one_lab" -to "mem*"

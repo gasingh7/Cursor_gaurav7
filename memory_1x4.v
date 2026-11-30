@@ -1,7 +1,7 @@
 // =============================================================================
 // 1x4 Memory (depth = 4 locations, width = 1 bit)
 // Synchronous write, asynchronous read
-// Forced into LAB logic (not block RAM) via ramstyle attribute
+// Forced into MLAB via ramstyle attribute (use QSF for exact MLAB_Xy_Yz)
 // =============================================================================
 
 module memory_1x4 (
@@ -12,17 +12,16 @@ module memory_1x4 (
     output wire       dout         // 1-bit data out
 );
 
-    // Keep in LAB registers (logic), not M9K/M10K block RAM
-    (* ramstyle = "logic" *)
+    // Implement in MLAB (not M9K/M10K block RAM, not scattered LAB FFs)
+    (* ramstyle = "MLAB" *)
     reg mem [0:3];
+    reg dout;
 
-    // Synchronous write
+    // Synchronous write + synchronous read (needed for MLAB inference)
     always @(posedge clk) begin
         if (we)
             mem[addr] <= din;
+        dout <= mem[addr];
     end
-
-    // Asynchronous read
-    assign dout = mem[addr];
 
 endmodule

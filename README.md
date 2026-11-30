@@ -6,8 +6,8 @@ Synchronous **1-bit × 4-location** memory and Quartus settings that pack all fo
 
 | File | Description |
 |------|-------------|
-| `memory_1x4.v` | Verilog 1×4 memory (`ramstyle = "logic"`) |
-| `memory_1x4.qsf` | QSF: force logic style + place all `mem[*]` in `LAB_X1_Y1` |
+| `memory_1x4.v` | Verilog 1×4 memory (`ramstyle = "MLAB"`) |
+| `memory_1x4.qsf` | QSF: force MLAB + place `mem*` at `MLAB_X1_Y1` |
 | `tb_memory_1x4.v` | Simple testbench |
 
 ## Ports
@@ -18,39 +18,25 @@ Synchronous **1-bit × 4-location** memory and Quartus settings that pack all fo
 | `we` | 1 | in | Write enable |
 | `addr` | 2 | in | Address `00`–`11` |
 | `din` | 1 | in | Data in |
-| `dout` | 1 | out | Data out (async read) |
+| `dout` | 1 | out | Data out (sync read; required for MLAB) |
 
-## Copy-paste QSF (single LAB)
+## Copy-paste QSF (specific MLAB)
 
-Paste into your project `.qsf` (change `LAB_X1_Y1` if that LAB is invalid on your device):
-
-```tcl
-set_instance_assignment -name RAMSTYLE LOGIC -to "mem*"
-set_instance_assignment -name AUTO_RAM_RECOGNITION OFF -to "mem*"
-set_instance_assignment -name PRESERVE ON -to "mem[0]"
-set_instance_assignment -name PRESERVE ON -to "mem[1]"
-set_instance_assignment -name PRESERVE ON -to "mem[2]"
-set_instance_assignment -name PRESERVE ON -to "mem[3]"
-
-set_location_assignment LAB_X1_Y1 -to "mem[0]"
-set_location_assignment LAB_X1_Y1 -to "mem[1]"
-set_location_assignment LAB_X1_Y1 -to "mem[2]"
-set_location_assignment LAB_X1_Y1 -to "mem[3]"
-```
-
-Note: Quartus rejects `RAM_STYLE` / `PRESERVE_REGISTER` — use `RAMSTYLE` and `PRESERVE`.
-
-Optional LogicLock (1×1 LAB region):
+Paste into your project `.qsf` (change `MLAB_X1_Y1` to your target MLAB):
 
 ```tcl
-set_global_assignment -name LL_ENABLED ON -section_id "mem_one_lab"
-set_global_assignment -name LL_ORIGIN "X1 Y1" -section_id "mem_one_lab"
-set_global_assignment -name LL_WIDTH 1 -section_id "mem_one_lab"
-set_global_assignment -name LL_HEIGHT 1 -section_id "mem_one_lab"
-set_global_assignment -name LL_AUTO_SIZE OFF -section_id "mem_one_lab"
-set_global_assignment -name LL_STATE LOCKED -section_id "mem_one_lab"
-set_global_assignment -name LL_RESERVED ON -section_id "mem_one_lab"
-set_instance_assignment -name LL_MEMBER_OF "mem_one_lab" -to "mem*"
+set_instance_assignment -name RAMSTYLE MLAB -to "mem*"
+set_location_assignment MLAB_X1_Y1 -to "mem*"
 ```
 
-After compile, check **Chip Planner / Technology Map Viewer** that `mem[0]`–`mem[3]` sit in the same LAB.
+If fitter reports cell-level names, use:
+
+```tcl
+set_instance_assignment -name RAMSTYLE MLAB -to "mem*"
+set_location_assignment MLABCELL_X1_Y1_N0 -to "mem[0]"
+set_location_assignment MLABCELL_X1_Y1_N1 -to "mem[1]"
+set_location_assignment MLABCELL_X1_Y1_N2 -to "mem[2]"
+set_location_assignment MLABCELL_X1_Y1_N3 -to "mem[3]"
+```
+
+Also set in Verilog: `(* ramstyle = "MLAB" *)`. After compile, confirm in **Chip Planner** that `mem` sits in that MLAB.
