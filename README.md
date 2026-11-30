@@ -25,9 +25,18 @@ Synchronous **1-bit × 4-location** memory and Quartus settings that pack all fo
 Paste into your project `.qsf` (change `MLAB_X1_Y1` to your target MLAB):
 
 ```tcl
+set_instance_assignment -name VIRTUAL_PIN ON -to clk
+set_instance_assignment -name VIRTUAL_PIN ON -to we
+set_instance_assignment -name VIRTUAL_PIN ON -to addr[0]
+set_instance_assignment -name VIRTUAL_PIN ON -to addr[1]
+set_instance_assignment -name VIRTUAL_PIN ON -to din
+set_instance_assignment -name VIRTUAL_PIN ON -to dout
+
 set_instance_assignment -name RAMSTYLE MLAB -to "mem*"
 set_location_assignment MLAB_X1_Y1 -to "mem*"
 ```
+
+Virtual pin correction: use `set_instance_assignment -name VIRTUAL_PIN ON -to <port>` — not `set_global_assignment -name virtual_pin *`.
 
 If fitter reports cell-level names, use:
 
