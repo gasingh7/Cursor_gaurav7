@@ -1,0 +1,39 @@
+# =============================================================================
+# QSF: place 1x4 memory in a SPECIFIC MLAB
+# Copy-paste into your Quartus .qsf
+# Change MLAB_X1_Y1 to the MLAB you want (Chip Planner → find free MLAB)
+# =============================================================================
+
+set_global_assignment -name TOP_LEVEL_ENTITY memory_1x4
+set_global_assignment -name VERILOG_FILE memory_1x4.v
+
+# ---------------------------------------------------------------------------
+# 0) Virtual pins (no physical I/O needed for compile/fit)
+#    WRONG:  set_global_assignment -name virtual_pin *
+#    RIGHT:  set_instance_assignment -name VIRTUAL_PIN ON -to <port>
+# ---------------------------------------------------------------------------
+set_instance_assignment -name VIRTUAL_PIN ON -to clk
+set_instance_assignment -name VIRTUAL_PIN ON -to we
+set_instance_assignment -name VIRTUAL_PIN ON -to addr[0]
+set_instance_assignment -name VIRTUAL_PIN ON -to addr[1]
+set_instance_assignment -name VIRTUAL_PIN ON -to din
+set_instance_assignment -name VIRTUAL_PIN ON -to dout
+
+# ---------------------------------------------------------------------------
+# 1) Force inferred RAM into MLAB (not LOGIC FFs, not M9K/M10K)
+# ---------------------------------------------------------------------------
+set_instance_assignment -name RAMSTYLE MLAB -to "mem*"
+
+# ---------------------------------------------------------------------------
+# 2) Pin the whole memory to ONE specific MLAB location
+#    Example: MLAB_X1_Y1  →  change X/Y for your device
+# ---------------------------------------------------------------------------
+set_location_assignment MLAB_X1_Y1 -to "mem*"
+
+# ---------------------------------------------------------------------------
+# Alternate (if Quartus names bits as MLAB cells after fit):
+# set_location_assignment MLABCELL_X1_Y1_N0 -to "mem[0]"
+# set_location_assignment MLABCELL_X1_Y1_N1 -to "mem[1]"
+# set_location_assignment MLABCELL_X1_Y1_N2 -to "mem[2]"
+# set_location_assignment MLABCELL_X1_Y1_N3 -to "mem[3]"
+# ---------------------------------------------------------------------------

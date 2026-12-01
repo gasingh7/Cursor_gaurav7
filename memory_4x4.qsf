@@ -1,0 +1,33 @@
+# =============================================================================
+# QSF: place 4x4 memory (DATA_WIDTH=4, DEPTH=4) in a SPECIFIC MLAB
+# Top entity name depends on define:
+#   +SYNTHESIS → module test
+#   otherwise  → module test_RTL
+# Change MLAB_X1_Y1 to your target MLAB
+# =============================================================================
+
+set_global_assignment -name TOP_LEVEL_ENTITY test
+set_global_assignment -name VERILOG_FILE memory_4x4.v
+set_global_assignment -name VERILOG_MACRO "SYNTHESIS=1"
+
+# ---------------------------------------------------------------------------
+# Virtual pins
+# ---------------------------------------------------------------------------
+set_instance_assignment -name VIRTUAL_PIN ON -to clk
+set_instance_assignment -name VIRTUAL_PIN ON -to re
+set_instance_assignment -name VIRTUAL_PIN ON -to din[0]
+set_instance_assignment -name VIRTUAL_PIN ON -to din[1]
+set_instance_assignment -name VIRTUAL_PIN ON -to din[2]
+set_instance_assignment -name VIRTUAL_PIN ON -to din[3]
+set_instance_assignment -name VIRTUAL_PIN ON -to Addr[0]
+set_instance_assignment -name VIRTUAL_PIN ON -to Addr[1]
+set_instance_assignment -name VIRTUAL_PIN ON -to dout[0]
+set_instance_assignment -name VIRTUAL_PIN ON -to dout[1]
+set_instance_assignment -name VIRTUAL_PIN ON -to dout[2]
+set_instance_assignment -name VIRTUAL_PIN ON -to dout[3]
+
+# ---------------------------------------------------------------------------
+# Force MLAB + place at one specific MLAB
+# ---------------------------------------------------------------------------
+set_instance_assignment -name RAMSTYLE MLAB -to "ram*"
+set_location_assignment MLAB_X1_Y1 -to "ram*"
