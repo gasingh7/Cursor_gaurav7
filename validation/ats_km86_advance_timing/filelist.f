@@ -1,0 +1,24 @@
+# Quartus / simulator filelist for KM86 Advance Timing RTL suite
+# Include common helpers first, then each top as needed per project.
+
++incdir+common
+common/ats_km86_pipe_logic.v
+common/ats_km86_clk_divider.v
+
+ATS-KM86-001_device_selectable/ats_km86_001_device_selectable.v
+ATS-KM86-002_fabric_compile/ats_km86_002_fabric_compile.v
+ATS-KM86-003_report_timing_r2r/ats_km86_003_report_timing_r2r.v
+ATS-KM86-004_report_clocks/ats_km86_004_report_clocks.v
+ATS-KM86-005_multi_corner/ats_km86_005_multi_corner.v
+ATS-KM86-006_fabric_memory/ats_km86_006_fabric_memory.v
+ATS-KM86-007_fabric_dsp_supported/ats_km86_007_fabric_dsp_supported.v
+ATS-KM86-008_unsupported_dsp_messaging/ats_km86_008_unsupported_dsp_messaging.v
+ATS-KM86-009_wide_lutram_blocked/ats_km86_009_wide_lutram_blocked.v
+ATS-KM86-010_advance_flag_check/ats_km86_010_advance_flag_check.v
+ATS-KM86-011_advance_messages/ats_km86_011_advance_messages.v
+ATS-KM86-012_no_ie_suite/ats_km86_012_no_ie_suite.v
+ATS-KM86-013_timing_analyzer_gui/ats_km86_013_timing_analyzer_gui.v
+ATS-KM86-014_rtl_tech_viewer/ats_km86_014_rtl_tech_viewer.v
+ATS-KM86-015_sdc_constraints/ats_km86_015_sdc_constraints.v
+ATS-KM86-016_periphery_out_of_scope/ats_km86_016_periphery_out_of_scope.v
+ATS-KM86-017_virtual_device_smoke/ats_km86_017_virtual_device_smoke.v
