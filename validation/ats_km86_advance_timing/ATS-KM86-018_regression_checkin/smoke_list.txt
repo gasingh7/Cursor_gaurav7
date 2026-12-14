@@ -1,0 +1,7 @@
+# ATS-KM86-018 — Regression smoke list (P0 + selected P1)
+# Relative paths from validation/ats_km86_advance_timing/
+ATS-KM86-001_device_selectable/ats_km86_001_device_selectable.v
+ATS-KM86-002_fabric_compile/ats_km86_002_fabric_compile.v
+ATS-KM86-003_report_timing_r2r/ats_km86_003_report_timing_r2r.v
+ATS-KM86-010_advance_flag_check/ats_km86_010_advance_flag_check.v
+ATS-KM86-012_no_ie_suite/ats_km86_012_no_ie_suite.v

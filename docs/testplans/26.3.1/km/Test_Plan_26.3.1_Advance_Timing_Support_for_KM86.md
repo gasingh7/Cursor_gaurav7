@@ -89,6 +89,31 @@ Focus: model attach, Timing Status/Flag = Advance, timing report generation, no 
 
 Full steps are in the `.docx` table.
 
+### Verilog designs (validation RTL)
+
+Named Verilog tops live under `validation/ats_km86_advance_timing/` (see that README for file → TC mapping).
+
+| TC ID | Verilog top module |
+| --- | --- |
+| ATS-KM86-001 | `ats_km86_001_device_selectable` |
+| ATS-KM86-002 | `ats_km86_002_fabric_compile` |
+| ATS-KM86-003 | `ats_km86_003_report_timing_r2r` |
+| ATS-KM86-004 | `ats_km86_004_report_clocks` |
+| ATS-KM86-005 | `ats_km86_005_multi_corner` |
+| ATS-KM86-006 | `ats_km86_006_fabric_memory` |
+| ATS-KM86-007 | `ats_km86_007_fabric_dsp_supported` |
+| ATS-KM86-008 | `ats_km86_008_unsupported_dsp_messaging` |
+| ATS-KM86-009 | `ats_km86_009_wide_lutram_blocked` |
+| ATS-KM86-010 | `ats_km86_010_advance_flag_check` |
+| ATS-KM86-011 | `ats_km86_011_advance_messages` |
+| ATS-KM86-012 | `ats_km86_012_no_ie_suite` |
+| ATS-KM86-013 | `ats_km86_013_timing_analyzer_gui` |
+| ATS-KM86-014 | `ats_km86_014_rtl_tech_viewer` |
+| ATS-KM86-015 | `ats_km86_015_sdc_constraints` |
+| ATS-KM86-016 | `ats_km86_016_periphery_out_of_scope` |
+| ATS-KM86-017 | `ats_km86_017_virtual_device_smoke` |
+| ATS-KM86-018 | `ATS-KM86-018_regression_checkin/smoke_list.txt` |
+
 ## 6. Automation
 
 Automate smoke cases **ATS-KM86-001/002/003/010/012** into the 26.3.1 KM device-support regression suite.
