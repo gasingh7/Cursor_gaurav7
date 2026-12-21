@@ -7,19 +7,13 @@ Same coding style as the xor/or reference design (`top` / `top_RTL`, async `rst`
 | Combinational | 2 | `u_mux0`, `u_mux1` |
 | Registers | 4 | `reg_0`, `reg_1`, `reg_2`, `reg_3` |
 
-```
-  in_a --\                  +-------+
-          >-- mux0 (sel0) -->| reg_0 |--> out_0
-  in_b --/               +-->| reg_1 |--> out_1
-                         |   +-------+
-  in_c --\               |
-          >-- mux1 (sel1) -->| reg_2 |--> out_2
-  in_d --/               +-->| reg_3 |--> out_3
-```
-
-## Simulate
+## Simulate (RTL vs netlist compare TB)
 
 ```bash
-iverilog -o sim mux2x1.v top.v tb_top.v
+# Without a real gate netlist, use the behavioral stub for module `top`:
+iverilog -o sim mux2x1.v top.v top_netlist_stub.v top_tb.v
 vvp sim
+
+# With a real synthesized netlist, drop the stub and compile the netlist instead:
+# iverilog -o sim mux2x1.v top.v <synth_netlist.v> top_tb.v
 ```
