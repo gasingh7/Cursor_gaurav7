@@ -6,7 +6,7 @@
 // =============================================================================
 
 module mux2x1 #(
-    parameter WIDTH = 8
+    parameter WIDTH = 1
 ) (
     input  wire [WIDTH-1:0] d0,
     input  wire [WIDTH-1:0] d1,
