@@ -1,46 +1,21 @@
 # Dual 2x1 Mux with Four Output Registers
 
-Verilog design with **exactly 2 combinational muxes** and **exactly 4 output registers** (two per mux). Inputs are **not** registered.
+Same coding style as the xor/or reference design (`top` / `top_RTL`, async `rst`, internal regs, `assign` to wire outputs).
 
-## Naming
-
-| Define | Module name |
-|--------|-------------|
-| `+define+SYNTHESIS` | `top` |
-| (simulation / no define) | `top_RTL` |
-
-## Block diagram
+| Resource | Count | Names |
+|----------|-------|-------|
+| Combinational | 2 | `u_mux0`, `u_mux1` |
+| Registers | 4 | `reg_0`, `reg_1`, `reg_2`, `reg_3` |
 
 ```
-  in0_a ----\                     +-----------+
-             >-- mux0 (sel0) ---->| out0_reg0 |   <-- reg
-  in0_b ----/                     +-----------+
-                                  +-----------+
-                              +-->| out0_reg1 |   <-- reg
-                              |   +-----------+
-
-  in1_a ----\                     +-----------+
-             >-- mux1 (sel1) ---->| out1_reg0 |   <-- reg
-  in1_b ----/                     +-----------+
-                                  +-----------+
-                              +-->| out1_reg1 |   <-- reg
-                                  +-----------+
-
-  Combinational logic : 2  (mux0, mux1)
-  Registers           : 4  (out0_reg0, out0_reg1, out1_reg0, out1_reg1)
+  in_a --\                  +-------+
+          >-- mux0 (sel0) -->| reg_0 |--> out_0
+  in_b --/               +-->| reg_1 |--> out_1
+                         |   +-------+
+  in_c --\               |
+          >-- mux1 (sel1) -->| reg_2 |--> out_2
+  in_d --/               +-->| reg_3 |--> out_3
 ```
-
-- Active-high **asynchronous** reset (`reset`)
-- Per-register write enables (`en*_reg*`)
-- Default `WIDTH = 1`
-
-## Files
-
-| File | Description |
-|------|-------------|
-| `mux2x1.v` | Parameterized 2-to-1 mux (combo) |
-| `top.v` | Top: `top` / `top_RTL` |
-| `tb_top.v` | Self-checking testbench (`top_RTL`) |
 
 ## Simulate
 
