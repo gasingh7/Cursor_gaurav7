@@ -1,0 +1,63 @@
+// =============================================================================
+// Behavioral stand-in for module `top` so top_tb can compare RTL vs "netlist"
+// without a real gate-level netlist. Replace this file with the synthesized
+// netlist (module top) in the real flow.
+// =============================================================================
+
+module top (
+    input  wire clk,
+    input  wire rst,
+    input  wire in_a,
+    input  wire in_b,
+    input  wire sel0,
+    input  wire in_c,
+    input  wire in_d,
+    input  wire sel1,
+    output wire out_0,
+    output wire out_1,
+    output wire out_2,
+    output wire out_3
+);
+
+    reg  reg_0;
+    reg  reg_1;
+    reg  reg_2;
+    reg  reg_3;
+
+    wire mux0_y;
+    wire mux1_y;
+
+    mux2x1 u_mux0 (
+        .d0  (in_a),
+        .d1  (in_b),
+        .sel (sel0),
+        .y   (mux0_y)
+    );
+
+    mux2x1 u_mux1 (
+        .d0  (in_c),
+        .d1  (in_d),
+        .sel (sel1),
+        .y   (mux1_y)
+    );
+
+    always @(posedge clk or posedge rst) begin
+        if (rst) begin
+            reg_0 <= 1'b0;
+            reg_1 <= 1'b0;
+            reg_2 <= 1'b0;
+            reg_3 <= 1'b0;
+        end else begin
+            reg_0 <= mux0_y;
+            reg_1 <= mux0_y;
+            reg_2 <= mux1_y;
+            reg_3 <= mux1_y;
+        end
+    end
+
+    assign out_0 = reg_0;
+    assign out_1 = reg_1;
+    assign out_2 = reg_2;
+    assign out_3 = reg_3;
+
+endmodule
