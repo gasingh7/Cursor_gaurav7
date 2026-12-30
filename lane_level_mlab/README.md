@@ -40,6 +40,14 @@ lane_level_mlab/
 | tc14 | Multi-MLAB instance isolation |
 | tc15 | Lane mode bit patterns (001/010/100/101) |
 
+## Quartus single-file synth bundle
+
+To avoid `Error(16045): undefined entity "mlab_mixed"`, add **only**:
+
+`synth/top_synth_bundle.v`
+
+It contains `top` plus all `mlab_*` dependencies in one file.
+
 ## Run
 
 ```bash
